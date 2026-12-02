@@ -63,9 +63,10 @@ kernel/kconfig.mk: .config tools/config2makefile
 
 Kconfig: Kconfig.template
 	@echo "CP $^ -> $@"
-	$(Q)cp Kconfig.template Kconfig
-	sed -i "s/{ARCH}/$(ARCH)/g" Kconfig
-	sed -i "s/{VERSION}/$(VERSION)/g" Kconfig
+	$(Q)cp Kconfig.template Kconfig.new1
+	sed "s/{ARCH}/$(ARCH)/g" Kconfig.new1 > Kconfig.new2
+	sed "s/{VERSION}/$(VERSION)/g" Kconfig.new2 > Kconfig
+	rm Kconfig.new1 Kconfig.new2
 
 kconfig/frontends/%:
 	@echo "CONFIGURE kconfig"
