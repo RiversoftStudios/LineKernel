@@ -21,3 +21,4 @@ lineindent x86
 lineindent riscv64
 lineindent kernel
 lineindentf tools/*.c
+lineindentf include/LineKernel/*.h

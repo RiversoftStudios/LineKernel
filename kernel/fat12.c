@@ -1135,4 +1135,58 @@ size_t fat12_get_size(int fileno)
 	return open_files[index].file_size;
 }
 
+ptrdiff_t fat12_seek(int fileno, size_t offset, int whence)
+{
+	int index = fileno - 3;
+
+	if (index < 0 || index >= MAX_OPEN_FILES || !open_files[index].used) {
+		return -5;
+	}
+
+	uint32_t base;
+
+	switch (whence) {
+	case SEEK_SET:
+		base = 0;
+		break;
+	case SEEK_CUR:
+		base = open_files[index].cursor;
+		break;
+	case SEEK_END:
+		base = open_files[index].file_size;
+		break;
+	default:
+		return -1;
+	}
+
+	uint32_t new_cursor;
+
+	if (offset < 0) {
+		size_t neg = (size_t)(-(offset + 1)) + 1;
+
+		if (neg > base) {
+			return -1;
+		}
+		new_cursor = base - (uint32_t) neg;
+		if (new_cursor > open_files[index].file_size) {
+			return -1;
+		}
+	} else {
+		size_t pos = offset;
+
+		if (base > open_files[index].file_size || pos > open_files[index].file_size - base) {
+			return -1;
+		}
+		new_cursor = base + (uint32_t) pos;
+	}
+
+	/* Always false. */
+	if (new_cursor > (size_t)PTRDIFF_MAX) {
+		return -1;
+	}
+
+	open_files[index].cursor = new_cursor;
+	return (ptrdiff_t)new_cursor;
+}
+
 #endif

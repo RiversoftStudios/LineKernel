@@ -26,5 +26,6 @@
 #define SYS_size       14
 #define SYS_alloc      15
 #define SYS_free       16
+#define SYS_seek       17
 
 #endif

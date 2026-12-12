@@ -106,6 +106,11 @@ DEFINECALL(free, uintptr_t ptr)
 	return 0;
 }
 
+DEFINECALL(seek, int fileno, size_t offset, int whence)
+{
+	return seek_fileno(fileno, offset, whence);
+}
+
 void* syscall_table[] = {
 	COMMAND2TABLE(print2),
 	COMMAND2TABLE(termcolor),
@@ -124,4 +129,5 @@ void* syscall_table[] = {
 	COMMAND2TABLE(size),
 	COMMAND2TABLE(alloc),
 	COMMAND2TABLE(free),
+	COMMAND2TABLE(seek),
 };

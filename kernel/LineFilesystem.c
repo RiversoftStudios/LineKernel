@@ -188,6 +188,26 @@ ptrdiff_t read_fileno(int fileno, void* buf, size_t count)
 	}
 }
 
+/** @retval -32 No drive
+ ** @retval -5 Bad fileno
+ ** @retval -1 Invalid offset or whence
+ ** @retval other New cursor position */
+ptrdiff_t seek_fileno(int fileno, size_t offset, int whence)
+{
+	if (has_working_drive != 1)
+		return -32;
+	if (fileno == LINEOUT_FILENO)
+		return -5;
+	switch (fs) {
+#ifdef CONFIG_FAT12
+	case fat12:
+		return fat12_seek(fileno, offset, whence);
+#endif
+	default:
+		return -1;
+	}
+}
+
 /** @retval 0 Success
  ** @retval -32 No drive
  ** @retval -9 No such file/directory

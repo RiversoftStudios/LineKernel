@@ -11,6 +11,7 @@
 #include "LineDrive.h"
 #include "printf.h"
 #include "LineKernel/contents_t.h"
+#include "LineKernel/file_seek.h"
 #include "compilers.h"
 #include <stddef.h>
 
@@ -62,6 +63,7 @@ int fat12_makedir(const char* path);
 int fat12_removedir(const char* path);
 int fat12_removefile(const char* filename);
 ptrdiff_t fat12_read(int fileno, void* buf, size_t count);
+ptrdiff_t fat12_seek(int fileno, size_t offset, int whence);
 int fat12_listcontent(const char* path, contents_t * fcontents, size_t count);
 size_t fat12_get_size(int fileno);
 #endif
