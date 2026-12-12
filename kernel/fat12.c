@@ -1135,7 +1135,7 @@ size_t fat12_get_size(int fileno)
 	return open_files[index].file_size;
 }
 
-ptrdiff_t fat12_seek(int fileno, size_t offset, int whence)
+ptrdiff_t fat12_seek(int fileno, ptrdiff_t offset, int whence)
 {
 	int index = fileno - 3;
 
@@ -1172,7 +1172,7 @@ ptrdiff_t fat12_seek(int fileno, size_t offset, int whence)
 			return -1;
 		}
 	} else {
-		size_t pos = offset;
+		size_t pos = (size_t)offset;
 
 		if (base > open_files[index].file_size || pos > open_files[index].file_size - base) {
 			return -1;

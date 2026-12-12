@@ -32,7 +32,7 @@ int removefile(const char* path);
 /* ssize_t isn't defined, so this will have to do for now... */
 ptrdiff_t read_fileno(int fileno, void* buf, size_t count);
 ptrdiff_t write_fileno(int fileno, const void* buf, size_t nbyte);
-ptrdiff_t seek_fileno(int fileno, size_t offset, int whence);
+ptrdiff_t seek_fileno(int fileno, ptrdiff_t offset, int whence);
 
 int list_contents(const char* path, contents_t * fcontents, size_t count);
 size_t get_size(int fileno);

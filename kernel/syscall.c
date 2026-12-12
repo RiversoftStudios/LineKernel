@@ -106,7 +106,7 @@ DEFINECALL(free, uintptr_t ptr)
 	return 0;
 }
 
-DEFINECALL(seek, int fileno, size_t offset, int whence)
+DEFINECALL(seek, int fileno, ptrdiff_t offset, int whence)
 {
 	return seek_fileno(fileno, offset, whence);
 }
