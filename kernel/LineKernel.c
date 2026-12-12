@@ -4,11 +4,10 @@
 #include "LineKernel.h"
 
 #include "kernelcheck.h"
-#include "version.h"
+#include "printf.h"
 #include "LineRenderer.h"
 #include "LineMemory.h"
 #include "LineInput.h"
-#include "LineColor.h"
 #include "syscall_init.h"
 #include "version.h"
 #include "LineKernel/contents_t.h"
