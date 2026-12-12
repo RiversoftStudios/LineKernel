@@ -171,6 +171,8 @@ void kernel_main(void)
 
 	   terminal_writestring((char *)paddr1); */
 
+	/* load_elf_from_filename("SIMPLER.ELF"); */
+
 	for (;;) {
 		terminal_write_for_char(get_char());
 	}

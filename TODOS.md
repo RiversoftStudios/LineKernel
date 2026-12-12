@@ -11,6 +11,9 @@ Results I got while simply just searching for "TODO".
 - [`Kconfig`](x86/Kconfig) - TODO: move console here
 - [`power.c`](x86/power.c) - TODO: ACPI
 - [`linker.ld`](x86_64/linker.ld) - TODO: Fix x86_64 support, for now we just provide nothing
+- [`LineExecutableLoader.c`](kernel/LineExecutableLoader.c) - TODO: The reason this is a TEST stack size is because currently, ELF loading is still in TESTing.
+- [`LineExecutableLoader.c`](kernel/LineExecutableLoader.c) - TODO: Later move these debug stuff into a Kconfig option
+- [`LineExecutableLoader.c`](kernel/LineExecutableLoader.c) - TODO: Simply just make this an #else
 
 These are not as essential but some things to consider.
 Also see: [Finishing LineKernel](TODO)
