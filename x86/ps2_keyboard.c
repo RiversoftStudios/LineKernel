@@ -99,4 +99,4 @@ char ps2_kbd_keyboard_read_scancode_to_ascii(void)
 	return c;
 }
 
-#endif /* CONFIG_PS2_KEYBOARD */
+#endif
