@@ -462,7 +462,7 @@ static int elf_process_dynamic(const Elf_Phdr* dyn_phdr, uintptr_t load_bias, ui
 	return
 
 /* TODO: Later move these debug stuff into a Kconfig option */
-void load_elf_from_filename(const char* filename)
+void load_elf_from_filename(const char* filename, int argc, char** argv)
 {
 	int fileno = -1;
 	Elf_Ehdr ehdr;
