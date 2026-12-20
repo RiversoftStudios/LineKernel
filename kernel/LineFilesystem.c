@@ -190,7 +190,7 @@ ptrdiff_t read_fileno(int fileno, void* buf, size_t count)
 
 /** @retval -32 No drive
  ** @retval -5 Bad fileno
- ** @retval -1 Invalid offset or whence
+ ** @retval -43 Invalid offset or whence
  ** @retval other New cursor position */
 ptrdiff_t seek_fileno(int fileno, ptrdiff_t offset, int whence)
 {
