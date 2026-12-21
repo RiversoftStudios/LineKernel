@@ -7,6 +7,7 @@
 #include "LineFilesystem.h"
 #include "printf.h"
 #include "str.h"
+#include "panic.h"
 
 #ifdef CONFIG_COMMAND
 
@@ -59,7 +60,8 @@ static void command_help(void)
 		"\n"
 		" - help: This help message.\n"
 		" - exit: Exit the Developer Command.\n"
-		" - listfiles: List some files in a directory.\n" "\n");
+		" - listfiles: List some files in a directory.\n"
+		" - panic: Cause a kernel panic.\n" "\n");
 }
 
 static void command_listfiles(void)
@@ -73,16 +75,22 @@ static void command_listfiles(void)
 	retval = list_contents("/", filelist, sizeof(filelist));
 	if (retval == 0) {
 #define listname(idx) if (filelist[idx].filename) terminal_writestring(filelist[idx].filename); terminal_writestring("\n");
-		listname(0);
-		listname(1);
-		listname(2);
-		listname(3);
-		listname(4);
-		listname(5);
+		for (int i = 0; i < 12; i++) {
+			listname(i);
+		}
 #undef listname
 	} else {
 		terminal_writestring("Something bad happened\n");
 	}
+}
+
+static void command_panic(void)
+{
+	char panic_buf[32];
+
+	terminal_writestring("Please enter a panic reason?\n");
+	command_gets(panic_buf);
+	panic("%s", panic_buf);
 }
 
 static void command_unknown(void)
@@ -97,6 +105,8 @@ static void run_command(const char* command_args)
 		command_help();
 	else if (strcmp(command_args, "listfiles") == 0)
 		command_listfiles();
+	else if (strcmp(command_args, "panic") == 0)
+		command_panic();
 	else
 		command_unknown();
 }
