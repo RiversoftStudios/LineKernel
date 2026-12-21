@@ -23,3 +23,12 @@ config ELF
     default y
     help
       Enable ELF executable support?
+
+config COMMAND
+    bool "developer command"
+    default y
+    help
+      Enable developer command support?
+      This will allow dropping into a
+      somewhat useful shell before the
+      system jumps to userspace.

@@ -7,6 +7,7 @@
 #include "printf.h"
 #include "LineRenderer.h"
 #include "LineMemory.h"
+#include "LineCommand.h"
 #include "LineInput.h"
 #include "syscall_init.h"
 #include "version.h"
@@ -33,6 +34,7 @@
 drivesformat_t drive = nodrive;
 filesystemformat_t fs = nofilesystem;
 int has_working_drive = 0;
+int enter_command = 0;
 char cmdline_str[100];
 
 void handle_single_argument(char* arg)
@@ -48,6 +50,9 @@ void handle_single_argument(char* arg)
 	}
 	if (strcmp(arg, "fs=nofilesystem") == 0) {
 		fs = nofilesystem;
+	}
+	if (strcmp(arg, "command") == 0) {
+		enter_command = 1;
 	}
 }
 
@@ -172,6 +177,11 @@ void kernel_main(void)
 	   terminal_writestring((char *)paddr1); */
 
 	/* load_elf_from_filename("SIMPLER.ELF"); */
+
+#ifdef CONFIG_COMMAND
+	if (enter_command)
+		go_command();
+#endif
 
 	for (;;) {
 		terminal_write_for_char(get_char());
